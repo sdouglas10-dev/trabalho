@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulário de Contato</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #333;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            width: 100%;
+            box-sizing: border-box;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            animation: fadeIn 0.8s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        h1 {
+            text-align: center;
+            color: #4a5568;
+            margin-bottom: 30px;
+            font-size: 2em;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+        h1::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 3px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #4a5568;
+            transition: color 0.3s ease;
+        }
+        input[type="text"],
+        input[type="email"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px 15px;
+            margin-bottom: 20px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 16px;
+            background-color: #fafbff;
+            transition: all 0.3s ease;
+        }
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            transform: translateY(-2px);
+            background-color: white;
+        }
+        textarea {
+            height: 120px;
+            resize: vertical;
+            font-family: inherit;
+        }
+        .checkbox-container {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+            padding: 10px;
+            background: #f8f9ff;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s ease;
+        }
+        .checkbox-container:hover {
+            border-color: #667eea;
+            background: #f0f4ff;
+        }
+        input[type="checkbox"] {
+            margin-right: 12px;
+            margin-top: 2px;
+            width: auto;
+            height: 18px;
+            accent-color: #667eea;
+            cursor: pointer;
+        }
+        input[type="checkbox"] + label {
+            font-weight: normal;
+            margin-bottom: 0;
+            cursor: pointer;
+            line-height: 1.4;
+        }
+        button {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+        button:hover:not(:disabled)::before {
+            left: 100%;
+        }
+        button:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+        }
+        button:disabled {
+            background: linear-gradient(135deg, #a0aec0 0%, #cbd5e0 100%);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        button:disabled:hover {
+            transform: none;
+        }
+        #successMessage {
+            display: none;
+            background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+            color: #155724;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #c3e6cb;
+            margin-top: 20px;
+            text-align: center;
+            animation: slideIn 0.5s ease-out;
+            box-shadow: 0 4px 12px rgba(40, 167, 69, 0.2);
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        #formContainer {
+            transition: opacity 0.5s ease;
+        }
+        #formContainer.hidden {
+            opacity: 0;
+        }
+        @media (max-width: 600px) {
+            .container {
+                padding: 25px;
+                margin: 10px;
+            }
+            h1 {
+                font-size: 1.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Formulário de Contato</h1>
+        <form id="contactForm">
+            <div id="formContainer">
+                <label for="name">Nome:</label>
+                <input type="text" id="name" name="name" required placeholder="Digite seu nome" title="Por favor, insira seu nome completo.">
+
+                <label for="email">E-mail:</label>
+                <input type="email" id="email" name="email" required placeholder="Digite seu e-mail" title="Por favor, insira um e-mail válido.">
+
+                <label for="subject">Assunto:</label>
+                <select id="subject" name="subject" required>
+                    <option value="">Selecione um assunto</option>
+                    <option value="suporte">Suporte Técnico</option>
+                    <option value="duvida">Dúvida Geral</option>
+                    <option value="sugestao">Sugestão</option>
+                </select>
+
+                <label for="message">Mensagem:</label>
+                <textarea id="message" name="message" required placeholder="Digite sua mensagem aqui..." title="Por favor, descreva sua mensagem em detalhes."></textarea>
+
+                <div class="checkbox-container">
+                    <input type="checkbox" id="confirm" name="confirm" required>
+                    <label for="confirm">Confirmo que li e aceito os termos de uso e política de privacidade.</label>
+                </div>
+
+                <button type="submit" id="submitBtn" disabled>Enviar</button>
+            </div>
+
+            <div id="successMessage" aria-live="polite" role="status">
+                <p>Obrigado pelo seu contato! Sua mensagem foi enviada com sucesso. Entraremos em contato em breve. 😊</p>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        const form = document.getElementById('contactForm');
+        const checkbox = document.getElementById('confirm');
+        const submitBtn = document.getElementById('submitBtn');
+        const formContainer = document.getElementById('formContainer');
+        const successMessage = document.getElementById('successMessage');
+
+        // Habilitar/desabilitar botão com base no checkbox
+        checkbox.addEventListener('change', function() {
+            submitBtn.disabled = !this.checked;
+            if (this.checked) {
+                submitBtn.style.animation = 'pulse 1s infinite'; // Adiciona pulso quando habilitado
+            } else {
+                submitBtn.style.animation = 'none';
+            }
+        });
+
+        // Adicionar keyframes para pulso no CSS (inline)
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes pulse {
+                0% { transform: scale(1); }
+                50% { transform: scale(1.02); }
+                100% { transform: scale(1); }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Interceptar envio do formulário
+        form.addEventListener('submit', function(event) {
+            event.preventDefault(); // Previne recarregamento da página
+
+            // Verificação adicional (além da nativa) para checkbox, mas required já cuida
+            if (!checkbox.checked) {
+                alert('Por favor, marque a confirmação para enviar.');
+                return;
+            }
+
+            // Simula envio com delay para "vida"
+            submitBtn.textContent = 'Enviando...';
+            submitBtn.disabled = true;
+
+            setTimeout(() => {
+                console.log('Formulário enviado:', new FormData(form));
+
+                // Limpar formulário
+                form.reset();
+
+                // Esconder formulário e mostrar mensagem de sucesso
+                formContainer.classList.add('hidden');
+                successMessage.style.display = 'block';
+                submitBtn.disabled = true; // Re-desabilita o botão
+
+                // Anuncia para acessibilidade
+                successMessage.focus();
+                submitBtn.textContent = 'Enviar'; // Restaura texto
+            }, 1500); // Delay de 1.5s para simular processamento
+        });
+
+        // Validação nativa já é aplicada via required e type=email
+        // Mensagens amigáveis via title attributes
+    </script>
+</body>
+</html>
